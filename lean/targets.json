@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033420-DEBC-CompleteHomogeneousPartitionDominanceBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H_m^s$ be the set of integer partitions with exactly $m$ positive parts, each at most $s$, written in nonincreasing order. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. For an ordered triple $t=(\\lambda_1,\\lambda_2,\\lambda_3)$ of partitions, write $\\operatorname{wt}(t)=|\\lambda_1|+|\\lambda_2|+|\\lambda_3|$ and let $\\pi(t)$ be the partition obtained by collecting their parts and sorting them in nonincreasing order.\n\nLet $n,p,j$ be arbitrary positive integers. For each integer $w$ satisfying $2(n+p)\\le w\\le np+(2j+1)(n+p)$, define\n\n$$\n\\begin{aligned}\nH^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j}\\times H_p^j\\times H_{n+p}^{j+1}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\},\\\\\n\\widetilde H^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j+1}\\times H_p^{j+1}\\times H_{n+p}^{j}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\}.\n\\end{aligned}\n$$\n\nShow that there exists a bijection $f:H^w_{n,p,j}\\to\\widetilde H^w_{n,p,j}$ such that $\\pi(t)$ precedes $\\pi(f(t))$ in dominance order for every $t\\in H^w_{n,p,j}$. That is, for every integer $k\\ge 1$, the sum of the $k$ largest parts of $\\pi(t)$ is at most the sum of the $k$ largest parts of $\\pi(f(t))$. The sum includes all parts when $k$ is at least the length of the partition.",
+          "title": "Gy’s dominance bijection conjecture for complete homogeneous symmetric polynomials",
+          "value": "The conjecture asks for a correspondence at each weight that controls the distribution of the largest parts for every triple. It would provide a combinatorial proof of the corresponding complete homogeneous symmetric polynomial inequalities."
+        },
+        "zh": {
+          "statement": "设 $H_m^s$ 为恰有 $m$ 个正部件、每个部件至多为 $s$ 的整数分拆集合，部件按非增顺序排列。以 $|\\lambda|$ 表示分拆 $\\lambda$ 的部件之和。对有序分拆三元组 $t=(\\lambda_1,\\lambda_2,\\lambda_3)$，记 $\\operatorname{wt}(t)=|\\lambda_1|+|\\lambda_2|+|\\lambda_3|$，并记 $\\pi(t)$ 为汇集三个分拆的所有部件后按非增顺序排列所得的分拆。\n\n任取正整数 $n,p,j$。对每个满足 $2(n+p)\\le w\\le np+(2j+1)(n+p)$ 的整数 $w$，定义\n\n$$\n\\begin{aligned}\nH^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j}\\times H_p^j\\times H_{n+p}^{j+1}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\},\\\\\n\\widetilde H^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j+1}\\times H_p^{j+1}\\times H_{n+p}^{j}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\}.\n\\end{aligned}\n$$\n\n证明存在双射 $f:H^w_{n,p,j}\\to\\widetilde H^w_{n,p,j}$，使得对每个 $t\\in H^w_{n,p,j}$，$\\pi(f(t))$ 在支配序中支配 $\\pi(t)$。也就是说，对每个整数 $k\\ge 1$，$\\pi(t)$ 的最大 $k$ 个部件之和不超过 $\\pi(f(t))$ 的最大 $k$ 个部件之和。若 $k$ 至少为分拆的长度，则取全部部件之和。",
+          "title": "Gy 的完全齐次对称多项式情形的分拆支配双射猜想",
+          "value": "猜想要求逐权重建立一个双射，并对每个三元组控制合并分拆的最大部件之和。这样的双射将为相应的完全齐次对称多项式不等式提供组合证明。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 4, page 14, the complete homogeneous clause of Conjecture 4.1 and Remark 4.1.2. The partition and dominance definitions are on page 13.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the dominance bijection, verified it at the two endpoint weights, and established equal cardinalities of the two sets for each admissible weight.",
+        "revision": "11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
+        "sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8"
+      },
+      "state": "preparing",
+      "target_digest": "f9297e802b4bd90cbb5d860c6517265c4513789e4fdc50131e1d2144a1ba142c"
+    }
+  }
 }
