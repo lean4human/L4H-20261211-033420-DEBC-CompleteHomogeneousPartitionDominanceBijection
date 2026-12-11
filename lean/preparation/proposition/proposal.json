@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H_m^s$ be the set of integer partitions with exactly $m$ positive parts, each at most $s$, written in nonincreasing order.",
+      "id": "bounded-partitions",
+      "lean_fragment": "  let descending (xs : List ℕ) : Prop :=\n    xs.Pairwise (fun a b => b ≤ a)\n  let boundedPartition (m s : ℕ) (xs : List ℕ) : Prop :=\n    xs.length = m ∧ descending xs ∧ ∀ a ∈ xs, 0 < a ∧ a ≤ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|\\lambda|$ for the sum of the parts of $\\lambda$. For an ordered triple $t=(\\lambda_1,\\lambda_2,\\lambda_3)$ of partitions, write $\\operatorname{wt}(t)=|\\lambda_1|+|\\lambda_2|+|\\lambda_3|$ and let $\\pi(t)$ be the partition obtained by collecting their parts and sorting them in nonincreasing order.",
+      "id": "pooled-parts",
+      "lean_fragment": "  let Triple := List ℕ × List ℕ × List ℕ\n  let collectParts (t : Triple) : List ℕ :=\n    t.1 ++ t.2.1 ++ t.2.2\n  let descending (xs : List ℕ) : Prop :=\n    xs.Pairwise (fun a b => b ≤ a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $n,p,j$ are arbitrary positive integers. The weight $w$ is an integer with $2(n+p)\\le w\\le np+(2j+1)(n+p)$, including both endpoints.",
+      "id": "admissible-weights",
+      "lean_fragment": "  ∀ n p j w : ℕ,\n    0 < n → 0 < p → 0 < j →\n    2 * (n + p) ≤ w → w ≤ n * p + (2 * j + 1) * (n + p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nH^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j}\\times H_p^j\\times H_{n+p}^{j+1}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\},\\\\\n\\widetilde H^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j+1}\\times H_p^{j+1}\\times H_{n+p}^{j}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\}.\n\\end{aligned}\n$$",
+      "id": "fixed-weight-slices",
+      "lean_fragment": "  let fixedWeightTriples (n p firstBound secondBound thirdBound w : ℕ) : Type :=\n    {t : Triple //\n      boundedPartition n firstBound t.1 ∧\n      boundedPartition p secondBound t.2.1 ∧\n      boundedPartition (n + p) thirdBound t.2.2 ∧\n      (collectParts t).sum = w}\n  let precedes (source image : Triple) : Prop :=\n    ∃ sourceSorted imageSorted : List ℕ,\n      List.Perm (collectParts source) sourceSorted ∧\n      List.Perm (collectParts image) imageSorted ∧\n      descending sourceSorted ∧ descending imageSorted ∧\n      ∀ k : ℕ, 1 ≤ k → (sourceSorted.take k).sum ≤ (imageSorted.take k).sum\n  ∀ n p j w : ℕ,\n    0 < n → 0 < p → 0 < j →\n    2 * (n + p) ≤ w → w ≤ n * p + (2 * j + 1) * (n + p) →\n    ∃ f : fixedWeightTriples n p (p + j) j (j + 1) w →\n        fixedWeightTriples n p (p + j + 1) (j + 1) j w,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exists a bijection $f:H^w_{n,p,j}\\to\\widetilde H^w_{n,p,j}$ such that $\\pi(t)$ precedes $\\pi(f(t))$ in dominance order for every $t\\in H^w_{n,p,j}$.",
+      "id": "bijection",
+      "lean_fragment": "    ∃ f : fixedWeightTriples n p (p + j) j (j + 1) w →\n        fixedWeightTriples n p (p + j + 1) (j + 1) j w,\n      Function.Bijective f ∧ ∀ t, precedes t.val (f t).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, for every integer $k\\ge 1$, the sum of the $k$ largest parts of $\\pi(t)$ is at most the sum of the $k$ largest parts of $\\pi(f(t))$. The sum includes all parts when $k$ is at least the length of the partition.",
+      "id": "dominance-prefixes",
+      "lean_fragment": "  let precedes (source image : Triple) : Prop :=\n    ∃ sourceSorted imageSorted : List ℕ,\n      List.Perm (collectParts source) sourceSorted ∧\n      List.Perm (collectParts image) imageSorted ∧\n      descending sourceSorted ∧ descending imageSorted ∧\n      ∀ k : ℕ, 1 ≤ k → (sourceSorted.take k).sum ≤ (imageSorted.take k).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete homogeneous case as a bijection at every admissible weight. It uses nonincreasing lists of positive natural numbers for partitions and checks dominance at every positive prefix length.",
+      "credit": "René Gy proposed the bijection in Conjecture 4.1 and gave the weight interval in Remark 4.1.2. Gy verified both endpoints and showed that the two finite sets have equal cardinality at every admissible weight.",
+      "motivation": "The conjecture seeks a combinatorial explanation of triple-product inequalities for complete homogeneous symmetric polynomials. It compares the largest parts after merging three bounded partitions.",
+      "statement": "Let $H_m^s$ be the set of integer partitions with exactly $m$ positive parts, each at most $s$, written in nonincreasing order. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. For an ordered triple $t=(\\lambda_1,\\lambda_2,\\lambda_3)$ of partitions, write $\\operatorname{wt}(t)=|\\lambda_1|+|\\lambda_2|+|\\lambda_3|$ and let $\\pi(t)$ be the partition obtained by collecting their parts and sorting them in nonincreasing order.\n\nLet $n,p,j$ be arbitrary positive integers. For each integer $w$ satisfying $2(n+p)\\le w\\le np+(2j+1)(n+p)$, define\n\n$$\n\\begin{aligned}\nH^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j}\\times H_p^j\\times H_{n+p}^{j+1}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\},\\\\\n\\widetilde H^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j+1}\\times H_p^{j+1}\\times H_{n+p}^{j}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\}.\n\\end{aligned}\n$$\n\nShow that there exists a bijection $f:H^w_{n,p,j}\\to\\widetilde H^w_{n,p,j}$ such that $\\pi(t)$ precedes $\\pi(f(t))$ in dominance order for every $t\\in H^w_{n,p,j}$. That is, for every integer $k\\ge 1$, the sum of the $k$ largest parts of $\\pi(t)$ is at most the sum of the $k$ largest parts of $\\pi(f(t))$. The sum includes all parts when $k$ is at least the length of the partition.",
+      "title": "Gy’s dominance bijection conjecture for complete homogeneous symmetric polynomials"
+    },
+    "zh": {
+      "contribution": "形式化要求每个允许权重下都存在双射，用由正自然数组成的非增列表表示分拆，并对每个正前缀长度检验支配不等式。",
+      "credit": "René Gy 在猜想 4.1 中提出双射，并在评注 4.1.2 中给出权重范围。他验证了两个端点，并证明每个允许权重下的两个有限集合等势。",
+      "motivation": "这个猜想为完全齐次对称多项式的三项乘积不等式寻求组合解释，比较三个有界分拆合并后的最大部件之和。",
+      "statement": "设 $H_m^s$ 为恰有 $m$ 个正部件、每个部件至多为 $s$ 的整数分拆集合，部件按非增顺序排列。以 $|\\lambda|$ 表示分拆 $\\lambda$ 的部件之和。对有序分拆三元组 $t=(\\lambda_1,\\lambda_2,\\lambda_3)$，记 $\\operatorname{wt}(t)=|\\lambda_1|+|\\lambda_2|+|\\lambda_3|$，并记 $\\pi(t)$ 为汇集三个分拆的所有部件后按非增顺序排列所得的分拆。\n\n任取正整数 $n,p,j$。对每个满足 $2(n+p)\\le w\\le np+(2j+1)(n+p)$ 的整数 $w$，定义\n\n$$\n\\begin{aligned}\nH^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j}\\times H_p^j\\times H_{n+p}^{j+1}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\},\\\\\n\\widetilde H^w_{n,p,j}\n  &= \\bigl\\{t\\in H_n^{p+j+1}\\times H_p^{j+1}\\times H_{n+p}^{j}\n      \\mid \\operatorname{wt}(t)=w\\bigr\\}.\n\\end{aligned}\n$$\n\n证明存在双射 $f:H^w_{n,p,j}\\to\\widetilde H^w_{n,p,j}$，使得对每个 $t\\in H^w_{n,p,j}$，$\\pi(f(t))$ 在支配序中支配 $\\pi(t)$。也就是说，对每个整数 $k\\ge 1$，$\\pi(t)$ 的最大 $k$ 个部件之和不超过 $\\pi(f(t))$ 的最大 $k$ 个部件之和。若 $k$ 至少为分拆的长度，则取全部部件之和。",
+      "title": "Gy 的完全齐次对称多项式情形的分拆支配双射猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033420-DEBC-CompleteHomogeneousPartitionDominanceBijection",
+  "review_scope": {
+    "boundary_cases": "Both singleton weight endpoints are included. At a prefix length at least the common length of the concatenated partitions, both sums equal their full weight.",
+    "correspondence": {
+      "conclusion": "There is a bijection from the untilded slice to the tilded slice. At each source triple and each positive prefix length, the pooled source prefix sum is at most the pooled image prefix sum.",
+      "correspondence": "The two Lean subtypes preserve the index order, caps and weight. Permutations preserve multiplicity, descending lists fix the order of parts, and the source prefix sum appears on the left of the weak inequality.",
+      "definitions": "Each partition is a nonincreasing list of precisely the required number of positive parts with the given inclusive cap. The ordered triples are filtered by their total weight. Dominance compares their sorted concatenations.",
+      "hypotheses": "The three parameters are arbitrary positive integers. The weight ranges over the closed interval of the remark and can be represented by a natural number because the lower bound is positive.",
+      "reviewer": "site-review-p6Yx3wrY0hE1yfuLG9CjO1rdR_ljNKy5AyqF5uYIfVE",
+      "scope": "The complete homogeneous assertion is given first in Conjecture 4.1. A second sentence introduces the independent elementary assertion with its own families and weight range.",
+      "source_statement": "The target captures the complete homogeneous clause of René Gy’s Conjecture 4.1 on page 14, with the weight range in Remark 4.1.2 and the definitions on page 13."
+    },
+    "dependencies": "The target uses Mathlib list, permutation, natural-number and bijectivity primitives. The paper’s endpoint and cardinality results explain the partial progress without entering the target as premises.",
+    "domains": "Natural numbers represent positive parts, positive integer parameters and all admissible integer weights. The dominance comparison ranges over positive natural prefix lengths.",
+    "nonvacuity": "The minimum uses all ones, the maximum uses the caps, and an intermediate weight can be reached by distributing bounded increments and sorting within each component.",
+    "preparer": "site-publication-11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
+    "reviewer": "site-review-p6Yx3wrY0hE1yfuLG9CjO1rdR_ljNKy5AyqF5uYIfVE",
+    "source_sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8",
+    "target_digest": "f9297e802b4bd90cbb5d860c6517265c4513789e4fdc50131e1d2144a1ba142c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 4, page 14, the complete homogeneous clause of Conjecture 4.1 and Remark 4.1.2. The partition and dominance definitions are on page 13.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the dominance bijection, verified it at the two endpoint weights, and established equal cardinalities of the two sets for each admissible weight.",
+    "revision": "11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
+    "sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8"
+  },
+  "source_digest": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8",
+  "sources": {
+    "README.md": {
+      "sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Triple := List ℕ × List ℕ × List ℕ\n  let collectParts (t : Triple) : List ℕ :=\n    t.1 ++ t.2.1 ++ t.2.2\n  let descending (xs : List ℕ) : Prop :=\n    xs.Pairwise (fun a b => b ≤ a)\n  let boundedPartition (m s : ℕ) (xs : List ℕ) : Prop :=\n    xs.length = m ∧ descending xs ∧ ∀ a ∈ xs, 0 < a ∧ a ≤ s\n  let fixedWeightTriples (n p firstBound secondBound thirdBound w : ℕ) : Type :=\n    {t : Triple //\n      boundedPartition n firstBound t.1 ∧\n      boundedPartition p secondBound t.2.1 ∧\n      boundedPartition (n + p) thirdBound t.2.2 ∧\n      (collectParts t).sum = w}\n  let precedes (source image : Triple) : Prop :=\n    ∃ sourceSorted imageSorted : List ℕ,\n      List.Perm (collectParts source) sourceSorted ∧\n      List.Perm (collectParts image) imageSorted ∧\n      descending sourceSorted ∧ descending imageSorted ∧\n      ∀ k : ℕ, 1 ≤ k → (sourceSorted.take k).sum ≤ (imageSorted.take k).sum\n  ∀ n p j w : ℕ,\n    0 < n → 0 < p → 0 < j →\n    2 * (n + p) ≤ w → w ≤ n * p + (2 * j + 1) * (n + p) →\n    ∃ f : fixedWeightTriples n p (p + j) j (j + 1) w →\n        fixedWeightTriples n p (p + j + 1) (j + 1) j w,\n      Function.Bijective f ∧ ∀ t, precedes t.val (f t).val\n",
+    "state": "preparing",
+    "target_digest": "f9297e802b4bd90cbb5d860c6517265c4513789e4fdc50131e1d2144a1ba142c"
+  },
+  "target_id": "proposition"
+}

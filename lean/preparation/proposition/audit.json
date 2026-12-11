@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated entries and entries equal to the cap are allowed. A positive cap permits each entry to be one.",
+      "clause": "bounded-partitions",
+      "conclusion": "The Lean bounded-partition predicate describes exactly the positive-part representation of the source partitions.",
+      "definitions": "The length counts positive parts and the pairwise decreasing condition is weak, so repeated parts are allowed.",
+      "dependencies": "The predicate uses list length, pairwise order, list membership and natural inequalities.",
+      "hypotheses": "The source allows a nonnegative representation with zeros ignored for length. Deleting trailing zeros gives the canonical positive-part list.",
+      "nonvacuity": "Every cap used by either complete homogeneous family is positive, so the all-ones list belongs to each unsliced factor.",
+      "quantifiers": "Every part of a partition of the prescribed length is subject to both the positive lower bound and the inclusive cap.",
+      "scope_and_credit": "The definition is Gy’s complete homogeneous notation on page 13. Distinct parts are required only in the elementary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pooling preserves the total length of twice the sum of the first two parameters and does not insert padding.",
+      "clause": "pooled-parts",
+      "conclusion": "Concatenation keeps exactly the parts used in the fixed-weight equality and in the dominance comparison.",
+      "definitions": "The weight is the sum of the collected list, and a descending permutation of that list represents the pooled partition.",
+      "dependencies": "The concatenation is used by the subtype weight equality and by both permutation constraints in the dominance definition.",
+      "hypotheses": "The three coordinates are bounded partitions. Repetitions across or within components retain their multiplicities.",
+      "nonvacuity": "Every finite list of natural numbers admits a nonincreasing permutation, even if some entries are equal.",
+      "quantifiers": "For every ordered triple, pooling collects parts from all three components with their multiplicities.",
+      "scope_and_credit": "Gy’s definition on page 13 collects parts when multiplying partition-indexed monomials. This target encodes the corresponding partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint weights are included. The paper verifies the bijections at these endpoints.",
+      "clause": "admissible-weights",
+      "conclusion": "The lower and upper inequalities retain precisely the interval stated by Gy in his remark.",
+      "definitions": "Lean natural numbers represent all integer weights in the interval because the lower bound is positive.",
+      "dependencies": "The extrema are the sums of the lower and upper capacities in each of the three components.",
+      "hypotheses": "The constraints are positivity of each parameter and both inclusive bounds on weight. There is no relative ordering of the parameters.",
+      "nonvacuity": "All ones achieve the minimum, and saturating the caps in every component achieves the common maximum on both sides.",
+      "quantifiers": "All three parameters and every admissible weight are universally quantified before the existential over bijections.",
+      "scope_and_credit": "René Gy states the complete homogeneous weight range in Remark 4.1.2. The elementary case has its own interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum forces every part to be one. The maximum forces every part to reach its own cap.",
+      "clause": "fixed-weight-slices",
+      "conclusion": "The two subtype instantiations reproduce the untilded and tilded partition sets, with the positions in the original order.",
+      "definitions": "The three lengths are the first parameter, the second parameter and their sum. The concatenated parts have the prescribed total.",
+      "dependencies": "The subtypes share the bounded-partition definition and use the same concatenation and sum to impose the weight condition.",
+      "hypotheses": "The source caps are the second parameter plus the third, the third, and the third plus one. The image increments the first two caps and decrements the last.",
+      "nonvacuity": "Every intermediate integer weight is attainable by distributing bounded increments among the parts and sorting each component.",
+      "quantifiers": "The two subtypes use identical values for the parameters and the fixed weight throughout the entire existential.",
+      "scope_and_credit": "Gy’s two complete homogeneous families are the first two set displays. His elementary families have distinct parts and separate caps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same conclusion applies at both singleton endpoints, where Gy verifies the unique bijections.",
+      "clause": "bijection",
+      "conclusion": "The source triple and its image occur in the order specified by Gy when passed to the dominance predicate.",
+      "definitions": "The function has the untilded slice as domain and the tilded slice as codomain. Function bijectivity enforces injectivity and surjectivity.",
+      "dependencies": "The statement uses the fixed-weight subtypes and the explicitly defined dominance relation on their pooled parts.",
+      "hypotheses": "The two slices have the same parameters and the same weight. The function returns an element of the target subtype.",
+      "nonvacuity": "Gy proves equality of the finite cardinalities for all weights. The requirement on every matched pair is additional.",
+      "quantifiers": "For each admissible weight there exists a bijection, and its dominance requirement applies to every source triple.",
+      "scope_and_credit": "René Gy proposes this first bijection in Conjecture 4.1. His next sentence separately proposes the elementary bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking a prefix as long as the pooled list or longer returns the whole list, so the two sums equal the common weight.",
+      "clause": "dominance-prefixes",
+      "conclusion": "The source prefix sum is at most the image prefix sum at every positive prefix length, with equality allowed.",
+      "definitions": "The permutation witnesses preserve parts with multiplicity. Descending order means each initial segment consists of the largest parts.",
+      "dependencies": "Permutation, pairwise order, list take and natural sum express the comparison between the sorted concatenations.",
+      "hypotheses": "The two input subtypes give the same total weight and length. Their parts are positive.",
+      "nonvacuity": "At maximum weight when all parameters are one, the source largest part is two and the image largest part is three. The direction is substantive.",
+      "quantifiers": "Every source triple and image is compared at each positive natural prefix length after their parts are pooled and sorted.",
+      "scope_and_credit": "Gy gives the direction and positive prefix quantifier on page 13 and uses this relation in the complete homogeneous assertion on page 14.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "470d58ad8eab456247aa014c15f4f3485f341bf00b011454817ce2b388be77bc",
+  "repository": "lean4human/L4H-20261211-033420-DEBC-CompleteHomogeneousPartitionDominanceBijection",
+  "reviewer_operation": "site-review-p6Yx3wrY0hE1yfuLG9CjO1rdR_ljNKy5AyqF5uYIfVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the entire first assertion of Gy’s Conjecture 4.1. Page 13 supplies the conventions for lengths, size, pooling and dominance. Page 14 gives both ordered fixed-weight families, the closed interval and the bijection with its pointwise dominance condition. The independent elementary assertion begins with “Similarly” and has its own families and interval. The endpoint verifications and the cardinality calculation on pages 14 and 15 leave the general dominance-compatible bijection open.",
+  "source_digest": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8",
+  "target_id": "proposition"
+}
