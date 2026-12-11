@@ -24,6 +24,30 @@
           "value": "猜想要求逐权重建立一个双射，并对每个三元组控制合并分拆的最大部件之和。这样的双射将为相应的完全齐次对称多项式不等式提供组合证明。"
         }
       },
+      "review": {
+        "boundary_cases": "Both singleton weight endpoints are included. At a prefix length at least the common length of the concatenated partitions, both sums equal their full weight.",
+        "correspondence": {
+          "conclusion": "There is a bijection from the untilded slice to the tilded slice. At each source triple and each positive prefix length, the pooled source prefix sum is at most the pooled image prefix sum.",
+          "correspondence": "The two Lean subtypes preserve the index order, caps and weight. Permutations preserve multiplicity, descending lists fix the order of parts, and the source prefix sum appears on the left of the weak inequality.",
+          "definitions": "Each partition is a nonincreasing list of precisely the required number of positive parts with the given inclusive cap. The ordered triples are filtered by their total weight. Dominance compares their sorted concatenations.",
+          "hypotheses": "The three parameters are arbitrary positive integers. The weight ranges over the closed interval of the remark and can be represented by a natural number because the lower bound is positive.",
+          "reviewer": "site-review-p6Yx3wrY0hE1yfuLG9CjO1rdR_ljNKy5AyqF5uYIfVE",
+          "scope": "The complete homogeneous assertion is given first in Conjecture 4.1. A second sentence introduces the independent elementary assertion with its own families and weight range.",
+          "source_statement": "The target captures the complete homogeneous clause of René Gy’s Conjecture 4.1 on page 14, with the weight range in Remark 4.1.2 and the definitions on page 13."
+        },
+        "dependencies": "The target uses Mathlib list, permutation, natural-number and bijectivity primitives. The paper’s endpoint and cardinality results explain the partial progress without entering the target as premises.",
+        "domains": "Natural numbers represent positive parts, positive integer parameters and all admissible integer weights. The dominance comparison ranges over positive natural prefix lengths.",
+        "evidence": {
+          "audit_sha256": "f95375e10376916765127b024f8262dc02e09078e1030b3dc8d876290e7c1d0c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "470d58ad8eab456247aa014c15f4f3485f341bf00b011454817ce2b388be77bc"
+        },
+        "nonvacuity": "The minimum uses all ones, the maximum uses the caps, and an intermediate weight can be reached by distributing bounded increments and sorting within each component.",
+        "preparer": "site-publication-11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
+        "reviewer": "site-review-p6Yx3wrY0hE1yfuLG9CjO1rdR_ljNKy5AyqF5uYIfVE",
+        "source_sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8",
+        "target_digest": "f9297e802b4bd90cbb5d860c6517265c4513789e4fdc50131e1d2144a1ba142c"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "11db1e6902b8fefdd3acd23164ca82fdac91f7a0",
         "sha256": "35d15c0d19c7a9ad78ac6083261fa32a32b548545a0021692bc08a952e3750d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9297e802b4bd90cbb5d860c6517265c4513789e4fdc50131e1d2144a1ba142c"
     }
   }
